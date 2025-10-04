@@ -1,0 +1,170 @@
+﻿
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 2 - Form giao hàng</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .form-container {
+            width: 600px;
+            margin: auto;
+            border: 1px solid #000;
+            padding: 20px;
+            border-radius: 6px;
+        }
+
+        .form-columns {
+            display: flex;
+            gap: 20px;
+        }
+
+        .col {
+            flex: 1;
+        }
+
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 6px;
+            margin-top: 4px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        .error {
+            color: red;
+            font-size: 12px;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 8px 14px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #fff;
+        }
+
+        .btn-blue {
+            background: #007bff;
+        }
+
+        .btn-green {
+            background: #28a745;
+        }
+
+        .btn-red {
+            background: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h3>THÔNG TIN GIAO HÀNG</h3>
+
+        <div class="form-columns">
+            <!-- Cột trái -->
+            <div class="col">
+                <label>Tên</label>
+                <input id="ten" type="text" />
+                <span id="err-ten" class="error"></span>
+
+                <label>Số điện thoại</label>
+                <input id="sdt" type="text" />
+                <span id="err-sdt" class="error"></span>
+            </div>
+
+            <!-- Cột phải -->
+            <div class="col">
+                <label>Địa chỉ</label>
+                <input id="diachi" type="text" />
+                <span id="err-diachi" class="error"></span>
+
+                <label>Tỉnh/Thành phố</label>
+                <input id="tinh" type="text" />
+                <span id="err-tinh" class="error"></span>
+
+                <label>Quận/Huyện</label>
+                <input id="quan" type="text" />
+                <span id="err-quan" class="error"></span>
+
+                <label>Phường/Xã</label>
+                <input id="phuong" type="text" />
+                <span id="err-phuong" class="error"></span>
+            </div>
+        </div>
+
+        <p>Lựa chọn địa chỉ thường dùng:</p>
+        <button class="btn-blue" onclick="chonDiaChi('vp')">Văn phòng</button>
+        <button class="btn-green" onclick="chonDiaChi('nr')">Nhà riêng</button>
+
+        <br>
+        <button class="btn-red" onclick="luuThongTin()">Lưu</button>
+    </div>
+
+    <script>
+    // Hàm kiểm tra rỗng
+    function kiemTraRong(idInput, idError, tenTruong) {
+      let value = document.getElementById(idInput).value.trim();
+      if (value === "") {
+        document.getElementById(idError).innerText = tenTruong + " không được để trống";
+        return false;
+      } else {
+        document.getElementById(idError).innerText = "";
+        return true;
+      }
+    }
+
+    // Hàm kiểm tra số điện thoại
+    function kiemTraSoDienThoai() {
+      let sdt = document.getElementById("sdt").value.trim();
+      if (sdt.length < 10 || isNaN(sdt)) {
+        document.getElementById("err-sdt").innerText = "Số điện thoại phải >= 10 số";
+        return false;
+      } else {
+        document.getElementById("err-sdt").innerText = "";
+        return true;
+      }
+    }
+
+    // Hàm chọn địa chỉ
+    function chonDiaChi(loai) {
+      if (loai === "vp") {
+        alert("Bạn chọn giao hàng tại văn phòng");
+      } else if (loai === "nr") {
+        alert("Bạn chọn giao hàng tại nhà riêng");
+      }
+    }
+
+    // Hàm xử lý nút Lưu
+    function luuThongTin() {
+      let hopLe = true;
+      hopLe &= kiemTraRong("ten", "err-ten", "Tên");
+      hopLe &= kiemTraRong("diachi", "err-diachi", "Địa chỉ");
+      hopLe &= kiemTraRong("tinh", "err-tinh", "Tỉnh/Thành phố");
+      hopLe &= kiemTraRong("quan", "err-quan", "Quận/Huyện");
+      hopLe &= kiemTraRong("phuong", "err-phuong", "Phường/Xã");
+      hopLe &= kiemTraSoDienThoai();
+
+      if (!hopLe) {
+        alert("Thông tin nhập không hợp lệ");
+      } else {
+        alert("Lưu thông tin thành công");
+      }
+    }
+    </script>
+</body>
+</html>

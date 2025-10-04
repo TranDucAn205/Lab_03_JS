@@ -1,0 +1,39 @@
+﻿@{ Layout = null;}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Bài 3 - Đồng hồ kỹ thuật số</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        #clock {
+            font-size: 50px;
+            font-weight: bold;
+            color: blue;
+        }
+    </style>
+</head>
+<body>
+    <h2>Đồng hồ kỹ thuật số</h2>
+    <div id="clock"></div>
+
+    <script>
+    function capNhatDongHo() {
+      let now = new Date();
+      let h = now.getHours().toString().padStart(2, '0');
+      let m = now.getMinutes().toString().padStart(2, '0');
+      let s = now.getSeconds().toString().padStart(2, '0');
+      document.getElementById("clock").innerText = h + ":" + m + ":" + s;
+    }
+
+    capNhatDongHo(); // chạy ngay khi load
+    setInterval(capNhatDongHo, 1000); // cập nhật mỗi giây
+    </script>
+</body>
+</html>
